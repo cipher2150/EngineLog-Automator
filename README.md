@@ -169,11 +169,6 @@ header spellings or units to `channels.<name>.aliases` / `convert` in a copy of 
 `.streamlit/config.toml` limits uploads to 50 MB. `requirements.txt` holds only the web dependencies; PyInstaller
 lives in `requirements-desktop.txt` so the web build stays small.
 
-### Free-tier cold starts
-
-Render's free instances sleep after ~15 minutes without traffic. The next visit wakes the service, which takes
-roughly 30-60 s before the page appears. The free instance also has a fraction of a CPU, so expect processing to run
-several times slower than the laptop timings above. Nothing is stored between sessions: uploads stay in memory.
 
 ## Windows desktop app
 
