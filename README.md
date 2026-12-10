@@ -3,10 +3,10 @@
 Automated cleaning, analysis and reporting of raw diesel-engine / ECU time-series logs:
 **a hosted web app, a Windows desktop app and a CLI, all built on one Python core.**
 
-**Live demo:** `https://<your-service>.onrender.com` *(placeholder: free tier, see [cold starts](#free-tier-cold-starts))*
+**Live demo:** https://enginelog-automator.onrender.com 
 **Windows app:** [download `EngineLogAutomator.exe` from GitHub Releases](../../releases/latest)
 
-![Web app screenshot](docs/screenshot_web.png) <!-- placeholder: add a screenshot or GIF -->
+![Web app screenshot](docs/screenshot_web.png)
 
 ## The problem
 
