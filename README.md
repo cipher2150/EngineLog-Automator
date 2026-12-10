@@ -158,36 +158,6 @@ python scripts/generate_sample_logs.py --out sample_data  # regenerate sample da
 Your own logs: name files `ENGINEID_YYYY-MM-DD.csv` (the part before the first `_` is the engine), and add any new
 header spellings or units to `channels.<name>.aliases` / `convert` in a copy of `logtool/config.yaml`.
 
-## Deploy to Render (free)
-
-1. Push this repo to GitHub.
-2. In Render: **New → Blueprint**, pick the repo. `render.yaml` creates a free Python web service with
-   `pip install -r requirements.txt` and
-   `streamlit run app_web/Home.py --server.port $PORT --server.address 0.0.0.0 --server.headless true`.
-3. Wait for the first build (~3-5 min), then put the URL in the "Live demo" link above.
-
-`.streamlit/config.toml` limits uploads to 50 MB. `requirements.txt` holds only the web dependencies; PyInstaller
-lives in `requirements-desktop.txt` so the web build stays small.
-
-
-## Windows desktop app
-
-Pick an input folder, a config file (the bundled default is pre-selected) and an output folder, then **Run**. Work runs on
-a background thread; a progress bar and log window show status and the Excel report opens when done (the PDF is written
-next to it).
-
-Releases are automatic: pushing a tag such as `v1.0.0` runs `.github/workflows/release.yml`, which builds
-`EngineLogAutomator.exe` on `windows-latest` with `pyinstaller app_desktop/enginelog.spec` (one file, windowed, icon,
-sample config bundled) and attaches it to the GitHub Release.
-
-```bash
-git tag v1.0.0 && git push origin v1.0.0
-```
-
-## CI
-
-`.github/workflows/ci.yml` runs on every push: `ruff check`, `pytest`, a peak-memory measurement on a generated 50 MB
-log (written to the job summary), and the Octave parity test.
 
 ## Future work
 
