@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: pytest -q
+      - name: Peak memory on a ~50 MB log (Linux RSS, the number that matters on Render)
+        run: |
+          python scripts/generate_sample_logs.py --out /tmp/big --engines 1 --days 1 --hours 370
+          python scripts/profile_run.py /tmp/big | tee -a "$GITHUB_STEP_SUMMARY"
+
+  matlab-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends octave
+      - run: octave --no-gui --eval "cd matlab; test_parity"

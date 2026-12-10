@@ -1,0 +1,43 @@
+# EngineLog Automator default configuration.
+# Headers are normalised (lower-case, non-alphanumerics -> "_") before matching aliases.
+
+interval: 2s            # resample grid
+max_interp_gap: 20s     # gaps up to this are interpolated, longer ones are flagged
+running_rpm: 400        # engine counts as running above this speed
+event_merge_gap: 30s    # events closer than this are merged
+
+hampel: {half_window: 7, n_sigmas: 6.0}
+stuck: {window: 30, min_std: 1.0e-6}          # samples
+zscore: {window: 60, threshold: 6.0, channels: [coolant_temp_C, oil_pressure_bar, exhaust_temp_C]}
+
+timestamp_aliases: [timestamp, time, datetime, date_time, ts, time_s, epoch]
+
+channels:
+  rpm:
+    aliases: [engine_speed, engine_speed_rpm, eng_spd, speed_rpm]
+    roc_limit: 600              # units per second
+  load_pct:
+    aliases: [load, engine_load, load_percent, engine_load_pct]
+  coolant_temp_C:
+    aliases: [coolant_temp, ect_c, coolant_temperature_c, coolant_c]
+    convert: {coolant_temp_f: [0.5555556, -17.777778], ect_f: [0.5555556, -17.777778]}
+    roc_limit: 5
+  oil_pressure_bar:
+    aliases: [oil_press_bar, oil_pressure, oilpress_bar]
+    convert: {oil_pressure_psi: [0.0689476, 0.0], oilpress_psi: [0.0689476, 0.0]}
+    roc_limit: 0.5
+  exhaust_temp_C:
+    aliases: [exhaust_temp, egt_c, exh_temp_c]
+    roc_limit: 40
+  charge_air_pressure_bar:
+    aliases: [charge_air_pressure, boost_bar, cac_pressure_bar]
+    convert: {boost_kpa: [0.01, 0.0]}
+  fuel_rate_lph:
+    aliases: [fuel_rate, fuel_l_h, fuel_lph]
+  NOx_ppm:
+    aliases: [nox, nox_ppm, nox_sensor_ppm]
+
+thresholds:
+  coolant_temp_C:   {direction: high, "on": 105, "off": 100, critical: 110, min_duration: 30s}
+  oil_pressure_bar: {direction: low,  "on": 1.5, "off": 2.0, critical: 1.0, min_duration: 20s}
+  exhaust_temp_C:   {direction: high, "on": 650, "off": 620, critical: 700, min_duration: 30s}
